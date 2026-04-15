@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh">
+<head>
+<meta charset="UTF-8">
+<title>英语每日一题</title>
+<style>
+body { font-family: Arial; text-align: center; background:#f5f5f5; }
+.box { background:white; padding:20px; margin:50px auto; width:400px; border-radius:10px; }
+button { margin:10px; padding:10px; width:80%; }
+.hidden { display:none; }
+</style>
+</head>
+<body>
+
+<div class="box">
+  <h2>📘 英语每日一题</h2>
+  <p id="question"></p>
+
+  <button onclick="check('A')" id="A"></button>
+  <button onclick="check('B')" id="B"></button>
+  <button onclick="check('C')" id="C"></button>
+  <button onclick="check('D')" id="D"></button>
+
+  <p id="result"></p>
+
+  <!-- 解析（默认隐藏） -->
+  <p id="explanation" class="hidden"></p>
+
+  <!-- 付费按钮 -->
+  <button onclick="showPay()">🔓 解锁全部解析（5元）</button>
+
+  <!-- 收款区域 -->
+  <div id="payBox" class="hidden">
+    <p>请扫码支付👇</p>
+    <img src="" width="200"><br>
+    <p>支付后输入密码：</p>
+    <input id="codeInput" placeholder="输入解锁码">
+    <button onclick="unlock()">确认</button>
+  </div>
+
+</div>
+
+<script>
+const question = {
+  q: "She ___ TV now.",
+  A: "watch",
+  B: "watches",
+  C: "is watching",
+  D: "watched",
+  answer: "C",
+  explain: "now 表示现在进行时，用 is watching"
+};
+
+document.getElementById("question").innerText = question.q;
+document.getElementById("A").innerText = "A. " + question.A;
+document.getElementById("B").innerText = "B. " + question.B;
+document.getElementById("C").innerText = "C. " + question.C;
+document.getElementById("D").innerText = "D. " + question.D;
+
+function check(choice){
+  if(choice === question.answer){
+    document.getElementById("result").innerText = "✅ 正确";
+  } else {
+    document.getElementById("result").innerText = "❌ 错误";
+  }
+}
+
+function showPay(){
+  document.getElementById("payBox").classList.remove("hidden");
+}
+
+function unlock(){
+  const code = document.getElementById("codeInput").value;
+
+  if(code === "100312"){ // 你自己设置密码
+    document.getElementById("explanation").classList.remove("hidden");
+    document.getElementById("explanation").innerText = "解析：" + question.explain;
+    alert("解锁成功！");
+  }else{
+    alert("密码错误");
+  }
+}
+</script>
+
+</body>
+</html>
